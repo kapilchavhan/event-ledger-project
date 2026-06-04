@@ -1,0 +1,52 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: account-service
+
+  datasource:
+    url: jdbc:h2:mem:accountdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.eventledger: DEBUG
+
+  pattern:
+    console: >
+      {
+      "timestamp":"%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}",
+      "level":"%p",
+      "service":"account-service",
+      "traceId":"%X{traceId:-N/A}",
+      "thread":"%t",
+      "logger":"%logger{36}",
+      "message":"%msg"
+      }%n
